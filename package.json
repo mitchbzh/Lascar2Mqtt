@@ -1,0 +1,9 @@
+{
+  "name": "lascar-hid-mqtt",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "mqtt": "^5.0.0",
+    "node-hid": "^2.1.1"
+  }
+}
