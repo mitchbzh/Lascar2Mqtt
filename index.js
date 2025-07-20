@@ -77,7 +77,7 @@ device.on("data", (data) => {
   if (type === 0x02 && data.length >= 2) {
     const hum = data[1] / 2;
     if (hum >= 0 && hum <= 100) {
-      if (hum >= lastHumidity + 5 || hum <= lastHumidity - 5){
+      if (hum >= lastHumidity + 2 || hum <= lastHumidity - 2){
         lastHumidity = hum;
         HumidityChange=true;
         console.log(`💧 Humidité : ${hum.toFixed(1)} %`);
@@ -91,7 +91,7 @@ device.on("data", (data) => {
     const rawTemp = data.readInt16LE(1);
     const temp = (rawTemp -2000) / 10;
     if (temp >= -10 && temp <= 60) {
-      if (temp >= lastTemperature + 0.5 || temp <= lastTemperature - 0.5){
+      if (temp >= lastTemperature + 0.1 || temp <= lastTemperature - 0.1){
         lastTemperature = temp;
         TemperatureChange = true;
         console.log(`🌡️ Température : ${temp.toFixed(1)} °C`);
