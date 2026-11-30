@@ -52,12 +52,12 @@ Le fichier `.env` contient le mot de passe : il est exclu de git (`.gitignore`) 
 docker build -t lascar2mqtt:latest .
 ```
 
-L'image est basée sur `node:22-slim`. Les dépendances sont installées par `npm ci` aux versions exactes de `package-lock.json`. Pour mettre à jour une dépendance, lancer `npm update` (ou `npm install <paquet>@<version>`) puis committer le nouveau `package-lock.json`.
+L'image est basée sur `node:22-slim`. Les dépendances sont installées par `npm ci` aux versions exactes de `package-lock.json` ; node-hid 3 fournit ses binaires précompilés (Linux x64, arm64, arm), aucun outil de compilation n'est nécessaire. Pour mettre à jour une dépendance, lancer `npm update` (ou `npm install <paquet>@<version>`) puis committer le nouveau `package-lock.json`.
 
 Pour construire l'image sur une autre machine (téléversement d'un contexte de build dans Portainer, par exemple), générez une archive à partir d'une version :
 
 ```bash
-git archive --format=tar -o lascar2mqtt_1.1.1.tar v1.1.1
+git archive --format=tar -o lascar2mqtt_1.2.0.tar v1.2.0
 ```
 
 ### 4. Démarrer
@@ -68,7 +68,7 @@ docker compose logs -f
 ```
 
 ```
-✅ MQTT connecté (lascar2mqtt 1.1.1)
+✅ MQTT connecté (lascar2mqtt 1.2.0)
 💧 Humidité : 45.5 %
 🌡️ Température : 21.3 °C
 📡 Envoi MQTT : {"temperature":21.3,"humidity":45.5}
@@ -184,6 +184,7 @@ mosquitto_sub -h 192.168.1.xxx -u user -P 'password' -t 'lascar/#' -v
 
 | Version | Date | Changements |
 |---|---|---|
+| 1.2.0 | 2026-11-30 | node-hid 3.4.0 (binaires précompilés embarqués, fin de `prebuild-install`) ; image sans outils de compilation |
 | 1.1.1 | 2026-11-30 | Node 22 (`node:22-slim`) ; `package-lock.json` (node-hid 2.2.0, mqtt 5.16.1) et installation par `npm ci` |
 | 1.1.0 | 2026-11-30 | Configuration par `.env` ; corrections : 0,1 °C ratés (arrondis), première mesure ignorée, messages partiels, sonde débranchée non détectée ; Home Assistant : disponibilité, statistiques long terme, valeur retenue ; seuils réglables ; README |
 | 1.0.2 | 2025-07-20 | Seuils de publication abaissés : ±0,1 °C et ±2 % |
