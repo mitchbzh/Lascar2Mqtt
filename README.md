@@ -62,7 +62,7 @@ L'image est basée sur `node:22-slim`. Les dépendances sont installées par `np
 Pour construire l'image sur une autre machine (téléversement d'un contexte de build dans Portainer, par exemple), générez une archive à partir d'une version :
 
 ```bash
-git archive --format=tar -o lascar2mqtt_1.3.0.tar v1.3.0
+git archive --format=tar -o lascar2mqtt_1.3.1.tar v1.3.1
 ```
 
 ### 4. Démarrer
@@ -74,7 +74,7 @@ docker compose logs -f
 
 ```
 🔌 Sonde ouverte : /dev/lascar
-✅ MQTT connecté (lascar2mqtt 1.3.0)
+✅ MQTT connecté (lascar2mqtt 1.3.1)
 💧 Humidité : 45.5 %
 🌡️ Température : 21.3 °C
 📡 Envoi MQTT : {"temperature":21.3,"humidity":45.5}
@@ -203,6 +203,7 @@ Sans la règle udev, la 1.3.0 fonctionne aussi en gardant `LASCAR_DEVICE=/dev/hi
 
 | Version | Date | Changements |
 |---|---|---|
+| 1.3.1 | 2026-12-01 | Suppression de `Dockerfile.old` (aucun changement de fonctionnement) |
 | 1.3.0 | 2026-12-01 | Lien fixe `/dev/lascar` (règle udev) ; ouverture directe de la sonde par `HID_PATH` avec contrôle du VID/PID |
 | 1.2.0 | 2026-11-30 | node-hid 3.4.0 (binaires précompilés embarqués, fin de `prebuild-install`) ; image sans outils de compilation |
 | 1.1.1 | 2026-11-30 | Node 22 (`node:22-slim`) ; `package-lock.json` (node-hid 2.2.0, mqtt 5.16.1) et installation par `npm ci` |
