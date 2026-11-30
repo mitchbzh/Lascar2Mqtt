@@ -1,0 +1,4 @@
+# Sonde USB Lascar EL-USB-RT : lien fixe /dev/lascar vers son /dev/hidrawN,
+# quel que soit le numéro attribué au démarrage ou au rebranchement.
+# Installation : voir README, section « Créer le lien fixe /dev/lascar ».
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1781", ATTRS{idProduct}=="0ec4", SYMLINK+="lascar"

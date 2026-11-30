@@ -4,10 +4,11 @@ services:
     image: lascar2mqtt:latest
     restart: unless-stopped
     devices:
-      # Même chemin des deux côtés : node-hid retrouve la sonde via le sysfs de l'hôte
-      - "${LASCAR_DEVICE:-/dev/hidraw1}:${LASCAR_DEVICE:-/dev/hidraw1}"
+      # Sonde sur l'hôte (lien fixe créé par la règle udev), toujours /dev/lascar dans le conteneur
+      - "${LASCAR_DEVICE:-/dev/lascar}:/dev/lascar"
     environment:
       - NODE_ENV=production
+      - HID_PATH=/dev/lascar
       - MQTT_URL=mqtt://${MQTT_HOST:?MQTT_HOST doit être défini dans .env}:${MQTT_PORT:-1883}
       - MQTT_USERNAME=${MQTT_USERNAME:-}
       - MQTT_PASSWORD=${MQTT_PASSWORD:-}

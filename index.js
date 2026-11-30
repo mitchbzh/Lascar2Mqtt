@@ -5,6 +5,9 @@ const { version } = require("./package.json");
 // Sonde Lascar EL-USB-RT
 const VID = 0x1781;
 const PID = 0x0ec4;
+// Chemin fixe de la sonde (ex. /dev/lascar, lien créé par la règle udev).
+// Vide : recherche du périphérique par VID/PID.
+const HID_PATH = process.env.HID_PATH || "";
 
 const MQTT_URL = process.env.MQTT_URL || "mqtt://mqtt-broker:1883";
 const MQTT_TOPIC = process.env.MQTT_TOPIC || "lascar/sensor";
@@ -99,14 +102,35 @@ function publishState() {
   client.publish(MQTT_TOPIC, payload, { retain: true });
 }
 
-// Ouverture de la sonde avant la connexion MQTT : sans sonde, inutile d'aller plus loin.
-const deviceInfo = HID.devices().find(d => d.vendorId === VID && d.productId === PID);
-if (!deviceInfo) {
-  console.error("❌ Sonde non détectée");
-  process.exit(1);
+// Ouvre la sonde par son chemin fixe (HID_PATH) en vérifiant qu'il s'agit bien
+// d'une EL-USB-RT, ou à défaut la recherche par VID/PID. La recherche renvoie le
+// nom /dev/hidrawN lu dans le sysfs de l'hôte, qui doit alors exister à
+// l'identique dans le conteneur ; le chemin fixe évite cette contrainte.
+function openProbe() {
+  if (HID_PATH) {
+    const probe = new HID.HID(HID_PATH);
+    const { vendorId, productId } = probe.getDeviceInfo();
+    if (vendorId !== VID || productId !== PID) {
+      probe.close();
+      throw new Error(`${HID_PATH} n'est pas une sonde Lascar EL-USB-RT`);
+    }
+    return { probe, path: HID_PATH };
+  }
+  const info = HID.devices().find(d => d.vendorId === VID && d.productId === PID);
+  if (!info) throw new Error("aucun périphérique 1781:0ec4");
+  return { probe: new HID.HID(info.path), path: info.path };
 }
 
-const device = new HID.HID(deviceInfo.path);
+// Ouverture de la sonde avant la connexion MQTT : sans sonde, inutile d'aller plus loin.
+let device;
+try {
+  const opened = openProbe();
+  device = opened.probe;
+  console.log(`🔌 Sonde ouverte : ${opened.path}`);
+} catch (err) {
+  console.error(`❌ Sonde non détectée : ${err.message}`);
+  process.exit(1);
+}
 
 const client = mqtt.connect(MQTT_URL, {
   username: MQTT_USERNAME,
