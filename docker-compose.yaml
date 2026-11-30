@@ -13,3 +13,5 @@ services:
       - MQTT_PASSWORD=${MQTT_PASSWORD:-}
       - MQTT_TOPIC=${MQTT_TOPIC:-lascar/sensor}
       - MQTT_DISCOVERY_PREFIX=${MQTT_DISCOVERY_PREFIX:-homeassistant}
+      - TEMP_THRESHOLD=${TEMP_THRESHOLD:-0.1}
+      - HUM_THRESHOLD=${HUM_THRESHOLD:-2}
