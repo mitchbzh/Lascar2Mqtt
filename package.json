@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "mqtt": "^5.0.0",
-    "node-hid": "^2.1.1"
+    "node-hid": "^3.4.0"
   }
 }
