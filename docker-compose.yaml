@@ -1,0 +1,15 @@
+services:
+  lascar-sensor:
+    container_name: lascar2mqtt
+    image: lascar2mqtt:latest
+    restart: unless-stopped
+    devices:
+      # Même chemin des deux côtés : node-hid retrouve la sonde via le sysfs de l'hôte
+      - "${LASCAR_DEVICE:-/dev/hidraw1}:${LASCAR_DEVICE:-/dev/hidraw1}"
+    environment:
+      - NODE_ENV=production
+      - MQTT_URL=mqtt://${MQTT_HOST:?MQTT_HOST doit être défini dans .env}:${MQTT_PORT:-1883}
+      - MQTT_USERNAME=${MQTT_USERNAME:-}
+      - MQTT_PASSWORD=${MQTT_PASSWORD:-}
+      - MQTT_TOPIC=${MQTT_TOPIC:-lascar/sensor}
+      - MQTT_DISCOVERY_PREFIX=${MQTT_DISCOVERY_PREFIX:-homeassistant}

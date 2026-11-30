@@ -1,0 +1,13 @@
+# Paramètres locaux et secrets (copier .env.example vers .env)
+.env
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Archives de build générées (git archive, docker save)
+*.tar
+
+# Fichiers système
+.DS_Store
+Thumbs.db

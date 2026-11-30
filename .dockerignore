@@ -1,0 +1,6 @@
+# Liste blanche : seul le nécessaire entre dans l'image.
+# Empêche notamment .env (mot de passe MQTT) et .git d'être copiés par "COPY . .".
+*
+!index.js
+!package.json
+!package-lock.json
