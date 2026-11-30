@@ -1,7 +1,11 @@
 {
   "name": "lascar-hid-mqtt",
   "version": "1.1.0",
+  "private": true,
   "main": "index.js",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
     "mqtt": "^5.0.0",
     "node-hid": "^2.1.1"

@@ -1,4 +1,4 @@
-FROM node:18-slim
+FROM node:22-slim
 
 # Crée un dossier d'app
 WORKDIR /app
@@ -10,9 +10,9 @@ RUN apt-get update && apt-get install -y \
     python3 \
  && rm -rf /var/lib/apt/lists/*
 
-# Copie le code source
+# Installe exactement les versions de package-lock.json
 COPY package*.json ./
-RUN npm install
+RUN npm ci --omit=dev
 
 COPY . .
 
