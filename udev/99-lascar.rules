@@ -1,4 +1,4 @@
-# Sonde USB Lascar EL-USB-RT : lien fixe /dev/lascar vers son /dev/hidrawN,
-# quel que soit le numéro attribué au démarrage ou au rebranchement.
-# Installation : voir README, section « Créer le lien fixe /dev/lascar ».
+# Lascar EL-USB-RT USB probe: fixed symlink /dev/lascar to its /dev/hidrawN,
+# whatever number it gets at boot or when plugged in again.
+# Installation: see README, section "Create the /dev/lascar symlink".
 SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1781", ATTRS{idProduct}=="0ec4", SYMLINK+="lascar"

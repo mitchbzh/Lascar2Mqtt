@@ -4,12 +4,12 @@ services:
     image: lascar2mqtt:latest
     restart: unless-stopped
     devices:
-      # Sonde sur l'hôte (lien fixe créé par la règle udev), toujours /dev/lascar dans le conteneur
+      # Probe on the host (fixed symlink created by the udev rule), always /dev/lascar in the container
       - "${LASCAR_DEVICE:-/dev/lascar}:/dev/lascar"
     environment:
       - NODE_ENV=production
       - HID_PATH=/dev/lascar
-      - MQTT_URL=mqtt://${MQTT_HOST:?MQTT_HOST doit être défini dans .env}:${MQTT_PORT:-1883}
+      - MQTT_URL=mqtt://${MQTT_HOST:?MQTT_HOST must be set in .env}:${MQTT_PORT:-1883}
       - MQTT_USERNAME=${MQTT_USERNAME:-}
       - MQTT_PASSWORD=${MQTT_PASSWORD:-}
       - MQTT_TOPIC=${MQTT_TOPIC:-lascar/sensor}

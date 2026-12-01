@@ -1,5 +1,5 @@
-# Liste blanche : seul le nécessaire entre dans l'image.
-# Empêche notamment .env (mot de passe MQTT) et .git d'être copiés par "COPY . .".
+# Allowlist: only what is needed goes into the image.
+# In particular, keeps .env (MQTT password) and .git out of "COPY . .".
 *
 !index.js
 !package.json
